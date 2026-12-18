@@ -1,4 +1,4 @@
-# <h1 align="center">Tugas Pendahuluan Modul 03 - modulo, boolean, & konversi</h1>
+# <h1 align="center">laporan Tugas Pendahuluan Modul 05 - modulo, boolean, & konversi</h1>
 <p align="center">Luthfi Shibghotillah - 109092600003</p>
 
 ### 1. soal tp 1
@@ -86,7 +86,6 @@ func main() {
 
     fmt.Println("\nJumlah =", sum)
 }
-
 ```
 
 ##### Output

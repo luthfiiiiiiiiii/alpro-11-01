@@ -1,25 +1,44 @@
-# <h1 align="center">Tugas Pendahuluan Modul 04</h1>
+# <h1 align="center">laporan praktikum Modul 04</h1>
 <p align="center">Luthfi Shibghotillah - 109092600003</p>
 
-### 1. soal tp 1
+### 1. grade
 
 ```go
 package main
 
-import "fmt"
+import (
+    "bufio"
+    "fmt"
+    "os"
+    "strings"
+)
 
 func main() {
+    reader := bufio.NewReader(os.Stdin)
 
-	intNum := 5
-	intOther := 10
-	var sngNum float64 = -3
+    fmt.Print("Masukkan nama siswa: ")
+    namaInput, _ := reader.ReadString('\n')
+    nama := strings.TrimSpace(namaInput)
 
-	if (intOther + 2 * intNum != 30 || !(sngNum > 0) ) {
-		fmt.Println("Beep")	
-	} else {
-		fmt.Println("false")
-	}
+    var nilai int
+    fmt.Print("Masukkan nilai siswa: ")
+    fmt.Scan(&nilai)
 
+    var grade string
+    switch {
+    case nilai >= 90 && nilai <= 100:
+        grade = "A"
+    case nilai >= 80 && nilai < 90:
+        grade = "B"
+    case nilai >= 70 && nilai < 80:
+        grade = "C"
+    case nilai >= 60 && nilai < 70:
+        grade = "D"
+    default:
+        grade = "F"
+    }
+
+    fmt.Printf("%s mendapatkan nilai %s\n", nama, grade)
 }
 ```
 
@@ -29,55 +48,37 @@ func main() {
 
 
 #### Deskripsi
-menggunakan operator or(||) untuk menentukan salah satunya benar
+program ini bertujuan untuk menentukan nilai huruf siswa berdasarkan nilai yang didapatkan
 
 ## Kesimpulan
-ada banyak operator yang bisa digunakan untuk menentukan true atau false
+kesimpulannya adalah switch case bisa digunakan untuk memeriksa kondisi yang tepat
 
-### 2. soal tp 2
+### 2. pajak
 
 ```go
 package main
 
-import "fmt"
+import (fmt)
 
 func main() {
-    x := 10
-    y := 5
-    z := 15
-    result := 0
+    var penghasilan float64
+    fmt.Print("Masukkan penghasilan (juta): ")
+    fmt.Scan(&penghasilan)
 
-    if x > 5 {
-        if y < 10 {
-            result = x + y
-        } else {
-            result = x - y
-        }
-    }
+    var pajak float64
 
-    if z > 10 && x == 10 {
-        result += z
+    if penghasilan <= 50 {
+        pajak = penghasilan * 0.05
+    } else if penghasilan <= 100 {
+        pajak = (50 * 0.05) + ((penghasilan - 50) * 0.10)
+    } else if penghasilan <= 200 {
+        pajak = (50 * 0.05) + (50 * 0.10) + ((penghasilan - 100) * 0.15)
     } else {
-        result = z - x
+        pajak = (50 * 0.05) + (50 * 0.10) + (100 * 0.15) + ((penghasilan - 200) * 0.20)
     }
 
-    if x == 10 || y > 10 {
-        result += 5
-    } else if y == 5 && z > 10 {
-        result -= 5
-    } else {
-        result *= 2
-    }
-
-    if !(x < 15 && y < 10) {
-        result += 10
-    } else {
-        result -= 10
-    }
-
-    fmt.Println(result)
+    fmt.Printf("Total pajak yang harus dibayar: %.2f juta\n", pajak)
 }
-
 ```
 
 ##### Output
@@ -86,115 +87,7 @@ func main() {
 
 
 #### Deskripsi
-menggunakan perintah if dan else untuk menentukan kondisi tertentu
+program ini bertujuan untuk menghitung total pajak yang harus dibayar
 
 ## Kesimpulan
-kesimpulannya adalah kita bisa menentukan kondisi seperti apa yang kita inginkan untuk menjalankan sebuah program
-
-### 3. soal tp 3
-
-```go
-package main
-
-import "fmt"
-
-func main() {
-    var tahun int
-    var bulan string
-
-    fmt.Scan(&tahun)
-    fmt.Scan(&bulan)
-
-    kabisat := (tahun%4 == 0 && tahun%100 != 0) || (tahun%400 == 0)
-
-    var hari int
-    benar := true
-
-    switch bulan {
-    case "Jan", "Mar", "Mei", "Jul", "Agu", "Okt", "Des":
-        hari = 31
-    case "Apr", "Jun", "Sep", "Nov":
-        hari = 30
-    case "Feb":
-        if kabisat {
-            hari = 29
-        } else {
-            hari = 28
-        }
-    default:
-        benar = false
-    }
-
-    if benar {
-        fmt.Printf("%s %d memiliki %d hari\n", bulan, tahun, hari)
-    } else {
-        fmt.Printf()
-    }
-}
-
-```
-
-##### Output
-<!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/03-tipe-data-dan-instruksi-dasar/tp/)
-
-
-#### Deskripsi
-penggunaan perintah switch case
-
-## Kesimpulan
-penggunaan switch case sedikit mirip dengan if dan else
-
-### 4. soal tp 4
-
-```go
-package main
-
-import "fmt"
-
-func main() {
-    var tahun int
-    var bulan string
-
-    fmt.Scan(&tahun)
-    fmt.Scan(&bulan)
-
-    kabisat := (tahun%4 == 0 && tahun%100 != 0) || (tahun%400 == 0)
-
-    var hari int
-    benar := true
-
-    switch bulan {
-    case "Jan", "Mar", "Mei", "Jul", "Agu", "Okt", "Des":
-        hari = 31
-    case "Apr", "Jun", "Sep", "Nov":
-        hari = 30
-    case "Feb":
-        if kabisat {
-            hari = 29
-        } else {
-            hari = 28
-        }
-    default:
-        benar = false
-    }
-
-    if benar {
-        fmt.Printf("%s %d memiliki %d hari\n", bulan, tahun, hari)
-    } else {
-        fmt.Printf()
-    }
-}
-
-```
-
-##### Output
-<!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/03-tipe-data-dan-instruksi-dasar/tp/)
-
-
-#### Deskripsi
-penggunaan perintah switch case
-
-## Kesimpulan
-penggunaan switch case sedikit mirip dengan if dan else
+kesimpulannya adalah percabangan else if digunakan ketika kita memiliki beberapa persyaratan kondisi

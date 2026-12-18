@@ -1,7 +1,7 @@
-# <h1 align="center">Tugas Pendahuluan Modul 03 - modulo, boolean, & konversi</h1>
+# <h1 align="center">laporan praktikum modul 05</h1>
 <p align="center">Luthfi Shibghotillah - 109092600003</p>
 
-### 1. Sisa Kue
+### 1. ecct
 
 ```go
 package main
@@ -9,30 +9,41 @@ package main
 import "fmt"
 
 func main() {
+	var n int
+	fmt.Scan(&n)
 
-	var y, x int
+	jumlahLolos := 0
 
-	fmt.Scan(&y, &x)
+	for i := 1; i <= n; i++ {
+		var PI, V, GA, FS, CI, TC int
 
-	sisa := y % x
+		fmt.Scan(&PI, &V, &GA, &FS, &CI, &TC)
 
-	fmt.Println(sisa)
+		total := PI + V + GA + FS + CI + TC
+		rataRata := float64(total) / 6.0
 
+		if rataRata >= 3.33 {
+			fmt.Println("Ya")
+			jumlahLolos++
+		} else {
+			fmt.Println("Tidak")
+		}
+	}
+
+	fmt.Println(jumlahLolos)
 }
 ```
 
 ##### Output
 <!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/03-tipe-data-dan-instruksi-dasar/tp/sisa/Screenshot%202026-09-30%20165158.png)
+![Screenshot Output Unguided](/praktikum/05-perulangan-for-loop/unguided/)
 
 
 #### Deskripsi
-menggunakan operator modulo(%) untuk mencari sisa hasil pembagian
 
 ## Kesimpulan
-kita bisa menggunakan operator untuk membuat sebuah perhitungan
 
-### 2. Konversi
+### 2. prima
 
 ```go
 package main
@@ -40,53 +51,34 @@ package main
 import "fmt"
 
 func main() {
-	
-	var mil float64
+	var n int
+	fmt.Scan(&n)
 
-	fmt.Scan(&mil)
+	jumlahFaktor := 0
 
-	km := mil * 1.6
+	fmt.Print("Faktor dari ", n, " adalah : ")
 
-	fmt.Printf("%.1f", km)
+	for i := 1; i <= n; i++ {
+		if n%i == 0 {
+			fmt.Print(i, " ")
+			jumlahFaktor++
+		}
+	}
+
+	fmt.Println()
+
+	if jumlahFaktor == 2 {
+		fmt.Println("ya, bilangan tersebut adalah bilangan prima")
+	} else {
+		fmt.Println("Tidak, bilangan tersebut bukan bilangan prima")
+	}
 }
 ```
 
 ##### Output
 <!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/03-tipe-data-dan-instruksi-dasar/tp/bool/Screenshot%202026-09-30%20165616.png)
-
-
-#### Deskripsi
-menggunakan perintah print dengan format "%.1f", sehingga akan menghasilkan bilangan real yang awalnya memiliki beberapa angka setelah koma(,) menjadi hanya 1 angka setelah koma
-
-## Kesimpulan
-kesimpulannya adalah kita bisa mengatur banyaknya angka yang ingin kita tampilkan dengan mnggunakan format tertentu
-
-### 3. boolean
-
-```go
-package main
-
-import "fmt"
-
-func main() {
-
-	var benar bool = true
-
-	fmt.Scan(&benar)
-
-	fmt.Println(benar)
-
-}
-```
-
-##### Output
-<!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/03-tipe-data-dan-instruksi-dasar/tp/bool/Screenshot%202026-09-30%20165616.png)
-
+![Screenshot Output Unguided](/praktikum/05-perulangan-for-loop/unguided/)
 
 #### Deskripsi
-menggunakan tipe data bool(boolean) sehingga kita memiliki salah satu kondisi yaitu true atau false
 
 ## Kesimpulan
-penggunaan tipe data boolean hanya memiliki 2 kondisi yaitu true atau false

@@ -25,7 +25,7 @@ func main() {
 
 ##### Output
 <!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/04-runtunan-sekuensi/tp/foto%20tp/soaltp1.png)
+![Screenshot Output Unguided](/praktikum/04-runtunan-sekuensi/tp/)
 
 
 #### Deskripsi
@@ -81,7 +81,7 @@ func main() {
 
 ##### Output
 <!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/04-runtunan-sekuensi/tp/foto%20tp/soaltp2.png)
+![Screenshot Output Unguided](/praktikum/04-runtunan-sekuensi/tp/)
 
 
 #### Deskripsi
@@ -134,7 +134,7 @@ func main() {
 
 ##### Output
 <!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/04-runtunan-sekuensi/tp/foto%20tp/soaltp3&4.png)
+![Screenshot Output Unguided](/praktikum/04-runtunan-sekuensi/tp/)
 
 
 #### Deskripsi
@@ -187,7 +187,7 @@ func main() {
 
 ##### Output
 <!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/04-runtunan-sekuensi/tp/foto%20tp/soaltp3&4.png)
+![Screenshot Output Unguided](/praktikum/04-runtunan-sekuensi/tp/)
 
 
 #### Deskripsi
